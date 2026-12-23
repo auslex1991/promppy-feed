@@ -9,7 +9,7 @@ export default function NotFound() {
         주소가 잘못되었거나, 삭제된 항목일 수 있습니다.
       </p>
       <Link
-        href="/"
+        href="/news"
         className="mt-8 rounded border border-[#30363d] px-5 py-2 font-mono-ts text-sm text-[#ffb020] transition-colors hover:border-[#ffb020]/50"
       >
         promppy<span className="text-[#ffb020]">_</span> 실시간 AI 뉴스로 →

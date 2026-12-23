@@ -97,7 +97,7 @@ export default async function ItemPage({ params }: Props) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-10 sm:py-16">
       <div className="flex items-center justify-between gap-3">
-        <Link href="/" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
+        <Link href="/news" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
           ← promppy<span className="text-[#ffb020]">_</span> 실시간 AI 뉴스
         </Link>
         <PushToggle compact />
@@ -197,7 +197,7 @@ export default async function ItemPage({ params }: Props) {
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/"
+            href="/news"
             className="rounded-full bg-[#ffb020] px-4 py-1.5 font-mono-ts text-[13px] font-medium text-[#0a0e14] transition-colors hover:bg-[#ffc247]"
           >
             실시간 피드 보기 →

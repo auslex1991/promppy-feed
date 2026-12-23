@@ -11,7 +11,7 @@ export default function LegalPage({
 }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-10 sm:py-16">
-      <Link href="/" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
+      <Link href="/news" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
         ← promppy<span className="text-[#ffb020]">_</span> 실시간 AI 뉴스
       </Link>
 
@@ -21,7 +21,7 @@ export default function LegalPage({
       <div className="legal mt-8">{children}</div>
 
       <p className="mt-12">
-        <Link href="/" className="font-mono-ts text-sm text-[#ffb020] hover:underline">
+        <Link href="/news" className="font-mono-ts text-sm text-[#ffb020] hover:underline">
           더 많은 실시간 AI 뉴스 →
         </Link>
       </p>

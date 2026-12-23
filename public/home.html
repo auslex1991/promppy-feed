@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- The homepage. Served at "/" through the rewrite in next.config.ts; edit this file directly.
+     Monthly update (from the user's Insights screenshots): .nums figures and their date, "top" in the script (most viewed),
+     the main post, "covers" and "rows" (images in public/home/), and the #picks sites. -->
+<title>프롬피 | AI·트렌드 매거진</title>
+<meta name="description" content="11.4만 명이 팔로우하는 AI·트렌드 매거진 프롬피. AI 툴, 프롬프트, 테크, 게임, 인터넷에서 화제인 이야기를 카드뉴스로 전합니다.">
+<link rel="canonical" href="https://www.promppy.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="프롬피">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://www.promppy.com/">
+<meta property="og:title" content="프롬피 | AI·트렌드 매거진">
+<meta property="og:description" content="요즘 다들 보내주는 그 얘기, 프롬피에서 봤어요.">
+<meta property="og:image" content="https://www.promppy.com/home/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-icon">
+<link rel="alternate" type="application/rss+xml" href="/rss.xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#101010;--line:#2a2a2a;--ink:#fff;--soft:#b4b4b4;--yel:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+
+/* speech-bubble logo, same as the tab on the covers */
+.logo{position:relative;display:inline-block;background:#fff;color:#000;font:900 17px/1 Montserrat,sans-serif;letter-spacing:.04em;padding:8px 11px}
+.logo::after{content:"";position:absolute;left:58%;top:calc(100% - 1px);border:solid transparent;border-width:0 0 9px 13px;border-top:9px solid #fff;border-bottom:0;border-right:0}
+
+.nav{position:fixed;z-index:20;inset:28px 0 auto;width:min(780px,100% - 32px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 22px;background:rgb(16 16 16/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:99px}
+.nav ul{display:flex;gap:26px;font-size:15px;color:var(--soft)}
+.nav ul a:hover{color:#fff}
+.nav .go{display:grid;place-items:center;min-height:44px;padding:0 20px;background:#2b2b2b;border:1px solid #444;border-radius:99px;font-weight:600;font-size:15px}
+.nav .go:hover{background:#3a3a3a}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;background:var(--yel);color:#000;font-family:inherit;font-size:16px;font-weight:700;line-height:1;border:0;border-radius:8px;cursor:pointer}
+.btn:hover{background:#ffd668}
+.txt{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 12px;font-weight:600}
+.txt:hover{color:var(--yel)}
+
+/* hero */
+.hero{position:relative;height:780px;display:grid;place-items:center;overflow:hidden;text-align:center}
+.wall{position:absolute;inset:-120px -12%;display:grid;gap:18px;align-content:center;transform:rotate(-7deg)}
+.row{display:flex;gap:18px;width:max-content;animation:slide 90s linear infinite}
+.row:nth-child(2){animation-direction:reverse;animation-duration:110s}
+.row img{width:212px;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 52% at 50% 50%,rgb(0 0 0/.93) 30%,rgb(0 0 0/.62) 72%,rgb(0 0 0/.5)),linear-gradient(#000,transparent 22%,transparent 72%,#000)}
+.hero>div:last-child{position:relative;z-index:1;padding:60px 20px 0}
+h1{font-weight:200;font-size:clamp(38px,6.2vw,66px);line-height:1.2;letter-spacing:-.045em;text-wrap:balance}
+h1 span{display:block;text-wrap:balance}
+h1 b{display:block;font-weight:800}
+.hero p{margin:22px auto 30px;color:#cfcfcf;font-size:19px}
+.hero p b{color:#fff;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px}
+
+/* numbers */
+.panel{position:relative;z-index:2;width:min(1180px,100% - 32px);margin:-60px auto 0;background:var(--panel);border-radius:40px;padding:38px 44px 34px}
+.topics{display:flex;align-items:center;gap:14px 34px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid #3a3a3a}
+.topics p{color:var(--soft);margin-right:auto}
+.topics li{font-weight:700;font-size:19px;color:#a9a9a9}
+.topics ul{display:flex;flex-wrap:wrap;gap:8px 30px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:36px 0 26px}
+.nums li{padding:4px 0 4px 30px;border-left:1px solid #3a3a3a}
+.nums li:first-child{padding-left:0;border:0}
+.nums b{display:block;font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.15;letter-spacing:-.04em}
+.nums span{color:var(--soft)}
+.src{font-size:13px;color:#8d8d8d}
+
+section{padding-top:130px}
+.tag{color:var(--soft);font-size:16px;margin-bottom:10px}
+h2{font-weight:200;font-size:clamp(30px,4.3vw,46px);line-height:1.28;letter-spacing:-.045em;text-wrap:balance}
+h2 b{font-weight:800}
+
+/* what we do */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:48px}
+.card{display:flex;flex-direction:column;background:linear-gradient(#060606,#121212);border:1px solid #222;border-radius:40px;overflow:hidden}
+.card>div:first-child{height:290px;position:relative;overflow:hidden}
+.card>div:last-child{padding:26px 32px 34px}
+h3{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.3;margin-bottom:8px}
+.card p{color:var(--soft)}
+.trio{display:flex;justify-content:center;gap:14px;padding-top:24px}
+.trio img{flex:none;width:182px;height:228px;border-radius:10px}
+.trio img:nth-child(2){margin-top:32px}
+.phone{position:absolute;left:50%;top:28px;width:200px;margin-left:-100px;border:7px solid #2b2b2b;border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#000}
+.phone i{position:absolute;z-index:1;inset:10px 10px auto;height:3px;border-radius:3px;background:linear-gradient(90deg,#fff 33%,#777 33%)}
+.phone span{position:absolute;z-index:1;left:50%;top:92px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#000;font-size:13px;font-weight:700;padding:5px 12px;border-radius:7px}
+.mail{position:absolute;inset:36px 40px 0;background:#fff;color:#111;border-radius:14px 14px 0 0;padding:22px 24px;font-size:15px;line-height:1.5}
+.mail .logo{background:#000;color:#fff;font-size:13px}
+.mail .logo::after{border-top-color:#000}
+.mail strong{display:block;font-size:20px;line-height:1.35;letter-spacing:-.03em;margin:20px 0 12px}
+.mail li{padding:9px 0;border-top:1px solid #ddd}
+.deal{display:grid;align-content:center;gap:9px;padding:20px 32px 0}
+.deal li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 20px;border:1px solid #333;border-radius:14px;background:#161616;font-weight:700;font-size:18px}
+.deal li span{font-weight:400;font-size:15px;color:var(--soft)}
+.deal li:nth-child(2){background:var(--yel);border-color:var(--yel);color:#000}
+.deal li:nth-child(2) span{color:#3a2c00}
+
+/* proof */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:80px;align-items:center}
+.rank{margin-top:40px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:15px 0}
+.rank span{font-size:18px;line-height:1.45}
+.rank b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.rank i{grid-column:1/-1;height:6px;border-radius:6px;background:#3a3a3a}
+.rank li:first-child i,.rank li:first-child b{color:var(--yel)}
+.rank li:first-child i{background:var(--yel)}
+.post{background:#0c0c0c;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.post header{display:flex;align-items:center;gap:12px;padding:15px 16px;line-height:1.3}
+.post header>div:nth-child(2){flex:1}
+.post header strong{display:block;font-size:15px}
+.post header span{font-size:13px;color:var(--soft)}
+.ava{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:900 19px/1 Montserrat,sans-serif}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel img{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;object-fit:cover}
+.pn{display:flex;gap:6px}
+.pn button{width:44px;height:44px;border-radius:50%;border:1px solid #3a3a3a;background:#1a1a1a;color:#fff;font-size:17px;line-height:1;cursor:pointer}
+.pn button:hover{background:#333}
+.post footer{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 12px 18px}
+.post footer p{color:var(--soft);font-size:15px}
+.post footer b{color:#fff}
+
+/* recent covers */
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(20px,(100vw - 1100px)/2);scroll-padding-inline:max(20px,(100vw - 1100px)/2)}
+.strip::-webkit-scrollbar{display:none}
+.strip a{flex:0 0 262px;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid #222}
+.strip a:hover{border-color:var(--yel)}
+.more{margin-top:26px}
+
+/* newsletter */
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:50px;align-items:center;background:linear-gradient(100deg,#262626,#0b0b0b);border-radius:40px;padding:64px 70px}
+.news p{color:#cfcfcf;margin-top:16px;font-size:18px}
+form{display:grid;gap:10px}
+label{font-weight:600;font-size:15px}
+input{width:100%;height:54px;padding:0 18px;border-radius:8px;border:1px solid #4a4a4a;background:#000;color:#fff;font-family:inherit;font-size:16px}
+.hp{position:absolute;left:-9999px}
+form small{font-size:13px;line-height:1.5;color:var(--soft)}
+form small a{text-decoration:underline;text-underline-offset:2px}
+.btn:disabled{opacity:.6;cursor:default}
+#msg{min-height:22px;font-size:14px;color:var(--yel);margin:0}
+
+/* closing speech bubble */
+.ask{position:relative;background:var(--yel);color:#000;padding:76px 32px 80px;text-align:center}
+.ask::after{content:"";position:absolute;left:60%;top:calc(100% - 1px);border-top:52px solid var(--yel);border-left:78px solid transparent}
+.ask>p{font-size:19px;margin:16px 0 34px}
+.ask form{max-width:640px;margin:auto;text-align:left;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.ask form>*{min-width:0}
+.ask .full{grid-column:1/-1}
+.ask label,.ask legend{display:block;font-weight:700;font-size:15px;padding:0;margin-bottom:8px}
+.ask input:not([type=radio]),.ask textarea{display:block;width:100%;border:0;border-radius:10px;background:#fff;color:#000;font-family:inherit;font-size:16px}
+.ask textarea{min-height:132px;padding:15px 18px;line-height:1.5;resize:vertical}
+.ask ::placeholder{color:#6b6b6b;opacity:1}
+.ask fieldset{border:0;margin:0;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.ask .opts label{position:relative;margin:0;font-weight:600;padding:10px 15px;border-radius:9px;box-shadow:inset 0 0 0 1.5px #000;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.opts label:hover{background:#0001}
+.opts label:has(:checked){background:#000;color:#fff}
+.ask :is(input,textarea):focus-visible,.opts label:has(:focus-visible){outline:3px solid #000;outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.ask .send small{color:#000;flex:1 1 240px;font-size:14px;line-height:1.5}
+.ask .btn{background:#000;color:#fff}
+.ask .btn:hover{background:#2b2b2b}
+#askmsg{margin:0;font-size:16px;font-weight:700}
+#askmsg:empty{display:none}
+
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:30px 90px;padding:150px 0 50px;font-size:15px;color:var(--soft)}
+.foot p{margin-top:28px}
+.foot strong{display:block;color:#fff;margin-bottom:10px}
+.foot li a{display:block;padding:6px 0}
+.foot li a:hover{color:#fff}
+.foot small{grid-column:1/-1;font-size:13px;color:#8d8d8d;border-top:1px solid #222;padding-top:22px}
+
+/* picks: useful sites now, a labelled sponsor card later */
+.picks{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;margin-top:44px}
+.picks a{background:#121212;border:1px solid var(--line);border-radius:26px}
+.picks a:hover{border-color:#777}
+.picks strong{display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.02em}
+.big{display:flex;flex-direction:column;overflow:hidden}
+.big img{flex:1;min-height:200px;height:0;object-fit:cover;object-position:50% 0}
+.big>div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 26px 24px;color:var(--soft)}
+.big strong{color:#fff;font-size:24px}
+.side{display:grid;gap:14px}
+.side a{display:flex;align-items:center;gap:18px;min-height:116px;padding:16px 24px 16px 16px;line-height:1.45}
+.side a>span:nth-child(2){flex:1}
+.side small{display:block;font-size:15px;color:var(--soft)}
+.side img{flex:none;width:82px;height:82px;border-radius:14px;object-fit:cover}
+.ad{flex:none;font-size:13px;line-height:1;font-weight:600;padding:5px 8px;border-radius:5px;background:#333;color:#ddd}
+
+@media(min-width:1160px){.trio{gap:11px}.trio img{width:160px;height:200px}}
+@media(max-width:600px){.ask form{grid-template-columns:minmax(0,1fr)}.send .btn{width:100%}}
+@media(max-width:900px){
+ .split,.news{grid-template-columns:minmax(0,1fr);gap:44px}
+ .post{width:min(400px,100%);margin-inline:auto}
+ .picks{grid-template-columns:minmax(0,1fr);margin-top:32px}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 0}
+ .nums li:nth-child(3){padding-left:0;border:0}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ .nav{inset:14px 0 auto;padding-left:16px}.nav ul{display:none}
+ .hero{height:690px}.row img{width:150px}.hero p{font-size:17px}
+ .panel{border-radius:28px;padding:26px 22px}
+ .topics li{font-size:16px}.topics ul{gap:4px 18px}
+ .nums li{padding-left:18px}
+ section{padding-top:92px}
+ .cards{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:34px}
+ .card{border-radius:28px}.card>div:last-child{padding:22px 24px 28px}
+ .card>div:first-child{height:262px}
+ .big>div{padding:16px 20px 20px}
+ .side a{min-height:98px;padding:14px 18px 14px 14px;border-radius:20px;gap:14px}.side img{width:68px;height:68px}
+ .trio{gap:12px;padding-top:18px}.trio img{width:168px;height:210px}
+ .mail{inset:26px 22px 0}.deal{padding:16px 20px 0}
+ .rank span{font-size:16px}.rank b{font-size:19px}
+ .head{align-items:start;flex-direction:column}.strip a{flex-basis:220px}
+ .news{padding:38px 24px;border-radius:28px}
+ .ask{padding:56px 20px 60px}
+ .foot{grid-template-columns:1fr 1fr;padding-top:120px}.foot>div:first-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.row{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="주 메뉴">
+  <a class="logo" href="#top" aria-label="프롬피 홈">PROMPPY</a>
+  <ul>
+    <li><a href="#picks">골라둔 사이트</a></li>
+    <li><a href="#work">하는 일</a></li>
+    <li><a href="#proof">반응</a></li>
+    <li><a href="#recent">최근 콘텐츠</a></li>
+    <li><a href="#newsletter">뉴스레터</a></li>
+  </ul>
+  <a class="go" href="#contact">광고 문의</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div>
+    <h1><span>요즘 다들 보내주는 그 얘기,</span><b>프롬피에서 봤어요.</b></h1>
+    <p><b>11.4만 명</b>이 팔로우하는 AI·트렌드 매거진</p>
+    <div class="acts">
+      <a class="btn" href="https://www.instagram.com/promppy_com/">인스타그램 보기 <span aria-hidden="true">→</span></a>
+      <a class="txt" href="#picks">골라둔 사이트 보기 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="panel">
+  <div class="topics">
+    <p>프롬피가 다루는 이야기</p>
+    <ul><li>AI 툴</li><li>프롬프트</li><li>테크</li><li>게임</li><li>인터넷 화제</li></ul>
+  </div>
+  <ul class="nums">
+    <li><b>11.4만</b><span>인스타그램 팔로워</span></li>
+    <li><b>3,534만</b><span>최근 30일 조회수</span></li>
+    <li><b>167만+</b><span>게시물 최고 조회수</span></li>
+    <li><b>3,900+</b><span>누적 게시물</span></li>
+  </ul>
+  <p class="src">팔로워, 게시물 수, 30일 조회수는 2026년 12월 23일 인스타그램 기준. 최고 조회수는 2026년 11월 게시물 기준.</p>
+</div>
+
+<section id="picks" class="wrap">
+  <p class="tag">골라둔 사이트</p>
+  <h2>한 번 알아두면<br><b>계속 쓰게 되는 사이트</b></h2>
+  <!-- A sponsor later replaces one of these cards: same layout, plus <span class="ad">광고</span> after the name. -->
+  <div class="picks">
+    <a class="big" href="https://tosdr.org/" rel="noopener">
+      <img src="/home/pick-tosdr.jpg" alt="ToS;DR 사이트 화면">
+      <div><span><strong>ToS;DR</strong>아무도 안 읽는 이용약관을 쉬운 말로 평가해 줍니다.</span><span aria-hidden="true">→</span></div>
+    </a>
+    <div class="side">
+      <a href="https://archive.org/" rel="noopener"><img src="/home/pick-archive.jpg" alt=""><span><strong>Internet Archive</strong><small>책과 영화, 사라진 웹페이지까지 보는 무료 도서관</small></span><span aria-hidden="true">→</span></a>
+      <a href="https://www.ilovepdf.com/ko" rel="noopener"><img src="/home/pick-ilovepdf.jpg" alt=""><span><strong>iLovePDF</strong><small>설치 없이 PDF 합치기, 나누기, 변환</small></span><span aria-hidden="true">→</span></a>
+      <a href="https://musclewiki.com/" rel="noopener"><img src="/home/pick-musclewiki.jpg" alt=""><span><strong>MuscleWiki</strong><small>근육을 고르면 맞는 운동을 알려주는 사이트</small></span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <p class="tag">하는 일</p>
+  <h2>복잡한 소식을<br><b>친구에게 보내고 싶은 이야기</b>로.</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="trio"><img src="/home/resume.jpg" alt="AI 이력서 심사 카드뉴스 표지"><img src="/home/chatgpt-god.jpg" alt="챗GPT 카드뉴스 표지"><img src="/home/elon.jpg" alt="일론 머스크 카드뉴스 표지"></div>
+      <div><h3>카드뉴스</h3><p>표지 한 장으로 멈추게 하고, 몇 장 안에 끝까지 읽게 만듭니다. 매일 새 이야기를 올립니다.</p></div>
+    </article>
+    <article class="card">
+      <div><div class="phone"><i></i><img src="/home/intern.jpg" alt="클로드 활용법 스토리 화면"><span>자세히 보기</span></div></div>
+      <div><h3>스토리</h3><p>링크 스티커로 제품 페이지까지 바로 연결합니다. 카드뉴스와 함께 진행할 수 있습니다.</p></div>
+    </article>
+    <article class="card">
+      <div><div class="mail"><span class="logo">PROMPPY</span><strong>이번 주에 놓치면 아쉬운 이야기</strong><ul><li>이번 주 가장 많이 공유된 이야기</li><li>바로 써먹는 프롬프트 하나</li><li>새로 나온 AI 툴</li></ul></div></div>
+      <div><h3>뉴스레터</h3><p>한 주의 이야기를 메일 한 통으로 정리합니다. 지금은 사전 구독을 받고 있습니다.</p></div>
+    </article>
+    <article class="card">
+      <ul class="deal" style="height:290px"><li>카드뉴스 1회 <span>제품 하나를 확실하게</span></li><li>카드뉴스 시리즈 <span>소개, 활용법, 결과</span></li><li>월간 파트너 <span>매달 꾸준히</span></li><li>홈페이지 소개 <span>브랜드 사이트로 바로 연결</span></li></ul>
+      <div><h3>브랜드 협업</h3><p>독자가 평소 즐겨 보던 카드뉴스 형식 그대로 제품을 소개합니다. 협찬 표시는 정확히 합니다.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="proof" class="wrap split">
+  <div>
+    <p class="tag">반응</p>
+    <h2>좋아요보다<br><b>멀리 퍼지는 이야기.</b></h2>
+    <ol class="rank" id="rank"></ol>
+    <p class="src">인스타그램 조회수, 2026년 11월 1~9일 게시물 기준.</p>
+  </div>
+  <article class="post">
+    <header><div class="ava" aria-hidden="true">P</div><div><strong>promppy_com</strong><span>도자 캣과 ‘크리스마스’</span></div></header>
+    <div class="reel" id="reel" tabindex="0" aria-label="카드뉴스 예시, 좌우로 넘겨 보기"><img src="/home/doja-1.jpg" alt="카드뉴스 1장"><img src="/home/doja-2.jpg" alt="카드뉴스 2장"><img src="/home/doja-3.jpg" alt="카드뉴스 3장"></div>
+    <footer><p>좋아요 <b>2.4만</b> · 공유 <b>1.9만</b></p><div class="pn"><button data-for="reel" data-d="-1" aria-label="이전 장">←</button><button data-for="reel" data-d="1" aria-label="다음 장">→</button></div></footer>
+  </article>
+</section>
+
+<section id="recent">
+  <div class="wrap head">
+    <div><p class="tag">최근 콘텐츠</p><h2>요즘 <b>프롬피가 고른 이야기</b></h2></div>
+    <div class="pn"><button data-for="strip" data-d="-1" aria-label="이전 콘텐츠">←</button><button data-for="strip" data-d="1" aria-label="다음 콘텐츠">→</button></div>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="최근 콘텐츠 목록"></div>
+  <p class="wrap more"><a class="txt" style="padding:0" href="https://www.instagram.com/promppy_com/">인스타그램에서 전체 보기 <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section id="newsletter" class="wrap">
+  <div class="news">
+    <div><h2><b>한 주의 재밌는 이야기,</b><br>메일 한 통으로.</h2><p>일주일에 한 번. 많이 공유된 이야기와 바로 써먹는 AI 활용법만 골라 보냅니다.</p></div>
+    <form id="sub"><div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div><label for="email">이메일</label><input id="email" name="email" type="email" maxlength="120" required placeholder="name@example.com" autocomplete="email"><button class="btn">사전 구독하기 <span aria-hidden="true">→</span></button><small>구독하면 뉴스레터 발송을 위한 이메일 수집·이용에 동의하게 됩니다. 언제든 해지할 수 있어요. <a href="/privacy">개인정보처리방침</a></small><p id="msg" role="status"></p></form>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <div class="ask">
+    <h2>다음 이야기의 주인공,<br><b>브랜드가 될 수 있어요.</b></h2>
+    <p>제품과 원하는 일정을 알려주시면 맞는 방식을 제안해 드립니다.</p>
+    <form id="ask">
+      <div><label for="brand">브랜드 이름</label><input id="brand" name="brand" required maxlength="80" autocomplete="organization"></div>
+      <div><label for="person">담당자 이름</label><input id="person" name="name" required maxlength="60" autocomplete="name"></div>
+      <div><label for="from">답변받을 이메일</label><input id="from" name="email" type="email" required maxlength="120" placeholder="name@example.com" autocomplete="email"></div>
+      <div><label for="phone">연락처</label><input id="phone" name="phone" type="tel" required maxlength="30" placeholder="010-0000-0000" autocomplete="tel"></div>
+      <fieldset class="full"><legend>관심 있는 방식</legend><div class="opts">
+        <label><input type="radio" name="type" value="아직 모르겠어요" checked>아직 모르겠어요</label>
+        <label><input type="radio" name="type" value="카드뉴스 1회">카드뉴스 1회</label>
+        <label><input type="radio" name="type" value="카드뉴스 시리즈">카드뉴스 시리즈</label>
+        <label><input type="radio" name="type" value="월간 파트너">월간 파트너</label>
+        <label><input type="radio" name="type" value="홈페이지 소개">홈페이지 소개</label>
+      </div></fieldset>
+      <div class="full"><label for="note">문의 내용</label><textarea id="note" name="message" required maxlength="2000" placeholder="제품 링크, 원하는 일정, 예산이 있다면 함께 적어주세요."></textarea></div>
+      <div class="hp" aria-hidden="true"><label>웹사이트<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="full send"><button class="btn">문의 보내기 <span aria-hidden="true">→</span></button><small>보내주신 정보는 문의 답변에만 사용합니다. <a href="/privacy">개인정보처리방침</a></small></div>
+      <p id="askmsg" class="full" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <div><a class="logo" href="#top" aria-label="맨 위로">PROMPPY</a><p>트렌드, AI & 프롬프트 매거진 프롬피</p></div>
+  <div><strong>메뉴</strong><ul><li><a href="#work">하는 일</a></li><li><a href="#recent">최근 콘텐츠</a></li><li><a href="#newsletter">뉴스레터</a></li><li><a href="/news">AI 뉴스</a></li></ul></div>
+  <div><strong>더 보기</strong><ul><li><a href="https://www.instagram.com/promppy_com/">인스타그램</a></li><li><a href="/terms">이용약관</a></li><li><a href="/privacy">개인정보처리방침</a></li></ul></div>
+  <small>© 2026 PROMPPY. 문의는 위 양식으로 보내주세요.</small>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const covers=[['doja','장난으로 트위터 이름을 ‘크리스마스’로 바꿨다가 되돌리지 못한 도자 캣'],['mrbeast','미스터비스트 경품 당첨자가 받은 자동차'],['resume','이력서에 숨겨진 프롬프트를 삽입한 구직자'],['seagate','수리 중 폐기된 희귀 사이버펑크 2077 SSD'],['laptop','노트북이 사용자에 대해 말해주는 것'],['airline','평생 일등석 이용권을 산 남성'],['claude-human','인간과 함께 일하는 느낌을 알아가는 클로드 AI'],['calendar','2027년 2월, 완벽한 달력'],['unicorn','유니콘을 키워도 되냐고 물은 6살 소녀'],['pattinson','로버트 패틴슨의 비밀 인스타그램 계정'],['silent-phone','무음 상태로 잃어버린 스마트폰 찾기'],['gta-horse','GTA 6와 로블록스 속 말의 차이']];
+$('strip').innerHTML=covers.map(([f,t])=>`<a href="https://www.instagram.com/promppy_com/"><img src="/home/${f}.jpg" width="480" height="600" loading="lazy" alt="${t}"></a>`).join('');
+
+const rows=[['doja','chatgpt-god','airline','seagate','unicorn','intern','buffett','mrbeast','quantum','calendar'],['elon','resume','pattinson','laptop','creator-mode','ente','claude-human','iphone-storage','silent-phone','gta-horse'],['mrbeast','quantum','intern','doja','buffett','unicorn','seagate','chatgpt-god','calendar','airline']];
+$('wall').innerHTML=rows.map(r=>`<div class="row">${[...r,...r].map(f=>`<img src="/home/${f}.jpg" alt="">`).join('')}</div>`).join('');
+
+const top=[['일론 머스크, 일반인의 빚을 억만장자들이 대신 갚아주는 앱 제안',167],['생방송에서 QR코드를 노출한 스트리머, 1,600만 원 식사비',65.9],['몇 달 만에 발견한 구리 물병, 몇 분 뒤 인스타그램 광고에 등장',53.5],['챗GPT로 200개 일자리에 지원, 24시간 만에 면접 제안 7건',42.8]];
+$('rank').innerHTML=top.map(([t,v])=>`<li><span>${t}</span><b>${v}만</b><i style="width:${v/167*100}%"></i></li>`).join('');
+
+const move=(id,d)=>{const s=$(id),k=s.children;const step=k[1].offsetLeft-k[0].offsetLeft;s.scrollBy({left:step*d*(id==='strip'?2:1),behavior:'smooth'})};
+document.querySelectorAll('[data-for]').forEach(b=>b.addEventListener('click',()=>move(b.dataset.for,+b.dataset.d)));
+for(const id of['reel','strip'])$(id).addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();move(id,d)}});
+
+
+// Forms go to the promppy-forms Cloudflare Worker (Coding Projects/promppy-forms).
+const send=(form,out,path,done,fail)=>form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const b=form.querySelector('button');b.disabled=true;out.textContent='보내는 중이에요…';
+  try{
+    const res=await fetch('https://promppy-forms.delicate-cloud-f7ef.workers.dev'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    if(res.status===429)out.textContent='요청이 많아요. 1분 뒤에 다시 시도해 주세요.';
+    else if(res.status===400)out.textContent=(await res.json()).field==='phone'?'연락처를 다시 확인해 주세요.':'입력하신 내용을 다시 확인해 주세요.';
+    else if(!res.ok)throw 0;
+    else{form.reset();out.textContent=done}
+  }catch{out.textContent=fail}
+  b.disabled=false;
+});
+send($('sub'),$('msg'),'/subscribe','구독 신청이 완료됐어요. 첫 뉴스레터로 찾아갈게요.','저장하지 못했어요. 잠시 뒤에 다시 시도해 주세요.');
+send($('ask'),$('askmsg'),'/contact','문의가 전송됐어요. 확인하고 이메일로 답변드릴게요.','전송하지 못했어요. admin@promppy.com으로 직접 보내주세요.');
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

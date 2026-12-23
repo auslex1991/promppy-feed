@@ -35,7 +35,7 @@ export default async function AdvertisePage() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-12">
-      <Link href="/" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
+      <Link href="/news" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
         ← promppy<span className="text-[#ffb020]">_</span> 실시간 AI 뉴스
       </Link>
 
@@ -122,7 +122,7 @@ export default async function AdvertisePage() {
       </section>
 
       <p className="mt-10 text-center">
-        <Link href="/" className="font-mono-ts text-sm text-[#8b949e] hover:text-white hover:underline">
+        <Link href="/news" className="font-mono-ts text-sm text-[#8b949e] hover:text-white hover:underline">
           ← 실시간 피드로 돌아가기
         </Link>
       </p>

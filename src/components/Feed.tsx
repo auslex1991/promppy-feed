@@ -529,6 +529,10 @@ export default function Feed({
           단축키: j/k 이동 · Enter 펼치기 · o 원문 열기
         </p>
         <p className="mt-2">
+          <a href="/" className="hover:text-[#8b949e] hover:underline">
+            프롬피 홈
+          </a>
+          <span className="mx-2">·</span>
           <a href="/about" className="hover:text-[#8b949e] hover:underline">
             소개
           </a>

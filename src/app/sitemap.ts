@@ -24,7 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const topicSlugs = new Set<string>([...topics.map((t) => t.topic), ...Object.keys(TOPIC_KEYWORDS)]);
 
   return [
-    { url: SITE_URL, changeFrequency: "hourly", priority: 1 },
+    { url: SITE_URL, changeFrequency: "monthly", priority: 1 },
+    { url: `${SITE_URL}/news`, changeFrequency: "hourly", priority: 0.9 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },

@@ -56,7 +56,7 @@ export default async function TopicPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
+      <Link href="/news" className="font-mono-ts text-sm text-[#8b949e] hover:text-white">
         ← promppy<span className="text-[#ffb020]">_</span> 실시간 AI 뉴스
       </Link>
 
@@ -123,7 +123,7 @@ export default async function TopicPage({ params }: Props) {
       </section>
 
       <p className="mt-10 text-center">
-        <Link href="/" className="font-mono-ts text-sm text-[#ffb020] hover:underline">
+        <Link href="/news" className="font-mono-ts text-sm text-[#ffb020] hover:underline">
           실시간 피드 보기 →
         </Link>
       </p>

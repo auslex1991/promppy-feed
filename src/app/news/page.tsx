@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Feed from "@/components/Feed";
 import { getFeedPayload } from "@/lib/feedPayload";
 import { getTopicCounts } from "@/lib/db";
@@ -9,7 +10,12 @@ import { TOPIC_KEYWORDS, topicLabel } from "@/lib/topics";
 // ISR writes (a metered free-tier resource) low while the client stays live.
 export const revalidate = 600;
 
-export default async function Home() {
+export const metadata: Metadata = {
+  title: "실시간 AI 뉴스 | promppy",
+  alternates: { canonical: "/news", types: { "application/rss+xml": "/rss.xml" } },
+};
+
+export default async function News() {
   // A DB outage must not fail the BUILD. Prerender crashes on any throw here,
   // which once made the site un-deployable exactly when a deploy was the fix
   // (Neon egress quota exhausted → every query threw → build died). Degrade to
@@ -30,7 +36,7 @@ export default async function Home() {
       if (!topics.some((t) => t.slug === slug)) topics.push({ slug, label: topicLabel(slug) });
     }
   } catch (e) {
-    console.error("home: feed payload failed, rendering empty:", e instanceof Error ? e.message : e);
+    console.error("news: feed payload failed, rendering empty:", e instanceof Error ? e.message : e);
     initialData = { items: [], lastCrawlAt: null, serverNow: new Date().toISOString(), briefing: null };
   }
   return (

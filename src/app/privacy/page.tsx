@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="개인정보 처리방침" effectiveDate="2026년 7월 12일">
+    <LegalPage title="개인정보 처리방침" effectiveDate="2026년 12월 23일">
       <p>
         promppy(이하 &ldquo;서비스&rdquo;)는 이용자의 개인정보를 중요하게 생각하며,
         「개인정보 보호법」 등 관련 법령을 준수합니다. 본 방침은 서비스가 어떤 정보를 수집하고 어떻게
@@ -18,8 +18,8 @@ export default function PrivacyPage() {
       <h2>1. 수집하는 개인정보 항목 및 수집 방법</h2>
       <ol>
         <li>
-          서비스는 회원가입 절차가 없으며, 이름·이메일·전화번호 등 개인을 직접 식별할 수 있는 정보를
-          수집하지 않습니다.
+          서비스는 회원가입 절차가 없으며, 이용자가 직접 입력한 경우에만 다음 정보를 수집합니다: 광고
+          문의(브랜드 이름, 담당자 이름, 이메일, 연락처, 문의 내용), 뉴스레터 구독(이메일).
         </li>
         <li>
           서비스 이용 과정에서 다음 정보가 자동으로 생성·수집될 수 있습니다: 접속 IP 주소, 브라우저 종류
@@ -29,12 +29,18 @@ export default function PrivacyPage() {
 
       <h2>2. 개인정보의 수집·이용 목적</h2>
       <ul>
+        <li>광고 문의 확인 및 답변</li>
+        <li>뉴스레터 발송</li>
         <li>서비스의 안정적 운영 및 보안 (비정상 접근 탐지, 오류 분석)</li>
         <li>서비스 이용 통계 분석 및 품질 개선</li>
       </ul>
 
       <h2>3. 개인정보의 보유 및 이용 기간</h2>
       <ol>
+        <li>
+          광고 문의 정보는 답변과 협의가 끝날 때까지, 뉴스레터 구독 이메일은 구독을 해지할 때까지 보관한 후
+          파기합니다. 삭제를 요청하시면 바로 삭제합니다.
+        </li>
         <li>서버 접속 로그는 서비스 운영 및 보안 목적으로 필요한 기간 동안 보관한 후 파기합니다.</li>
         <li>관련 법령에서 별도의 보존 기간을 정한 경우 해당 기간을 따릅니다.</li>
       </ol>
@@ -50,6 +56,12 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Neon Inc. (미국·싱가포르)</strong> — 데이터베이스 호스팅
+        </li>
+        <li>
+          <strong>Cloudflare, Inc. (미국)</strong> — 광고 문의 메일 전송, 뉴스레터 구독 이메일 저장
+        </li>
+        <li>
+          <strong>Zoho Corporation (미국)</strong> — 문의 메일 수신 및 보관
         </li>
         <li>
           <strong>Anthropic PBC (미국)</strong> — 뉴스 콘텐츠의 AI 요약 처리. 이용자의 개인정보는
